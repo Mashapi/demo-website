@@ -113,3 +113,53 @@ document.querySelectorAll('.visual-marquee').forEach((marquee) => {
         track.style.animationPlayState = 'running';
     });
 });
+
+
+/* EPICTUS enquiry delivery: JSON request using FormSubmit's documented AJAX format. */
+document.addEventListener('DOMContentLoaded', () => {
+  const form = document.getElementById('enquiry-form');
+  if (!form) return;
+  const typeSelect = document.getElementById('enquiry-type');
+  const replyTo = document.getElementById('enquiry-replyto');
+  const feedback = document.getElementById('form-feedback');
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('type') === 'quote' && typeSelect) typeSelect.value = 'Request a Quote';
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const emailField = form.querySelector('[name="email"]');
+    if (replyTo && emailField) replyTo.value = emailField.value;
+    const enquiryType = typeSelect ? typeSelect.value : 'Website enquiry';
+    const subjectField = form.querySelector('[name="_subject"]');
+    if (subjectField) subjectField.value = enquiryType === 'Request a Quote'
+      ? 'New EPICTUS Request for a Quote' : 'New EPICTUS General Enquiry';
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending…';
+    feedback.textContent = 'Sending your enquiry…';
+    try {
+      const payload = Object.fromEntries(new FormData(form).entries());
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json','Accept':'application/json'},
+        body: JSON.stringify(payload)
+      });
+      const result = await response.json();
+      if (String(result.success) !== 'true') {
+        throw new Error(result.message || 'The email service rejected the enquiry.');
+      }
+      form.reset();
+      feedback.textContent = 'Enquiry sent successfully. Refreshing…';
+      window.setTimeout(() => { window.location.href = window.location.pathname; }, 900);
+    } catch (error) {
+      feedback.textContent = error.message
+        ? 'Email delivery: ' + error.message + ' Check the recipient activation email and try again.'
+        : 'Could not reach the email service. Check your internet connection and try again.';
+      submitButton.disabled = false;
+      submitButton.textContent = 'Submit enquiry ↗';
+    }
+  });
+});

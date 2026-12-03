@@ -774,3 +774,55 @@ body.light-mode .visual-gallery-heading p{color:#536174;}
   .site-header .brand { width: 205px; max-width: 55vw; }
   .brand-logo { max-height: 48px; }
 }
+
+.form-feedback {
+  min-height: 22px;
+  color: #f0c66f;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+.contact-form button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+
+/* Footer social links */
+.footer-social a {
+  display: block;
+  width: fit-content;
+  color: #dce4ee;
+  font-size: 12px;
+  line-height: 1.9;
+  text-decoration: none;
+  transition: color .2s ease, transform .2s ease;
+}
+.footer-social a:hover {
+  color: #f0c66f;
+  transform: translateX(3px);
+}
+.footer-social h4 {
+  color: #f0c66f;
+}
+
+
+/* Recognisable social platform marks in the footer */
+.footer-social .social-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 30px;
+}
+.footer-social .social-icon {
+  display: inline-block;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  fill: currentColor;
+  vertical-align: middle;
+}
+.footer-social .whatsapp-link .social-icon { color: #25D366; }
+.footer-social .facebook-link .social-icon { color: #1877F2; }
+.footer-social .social-link:hover .social-icon { filter: brightness(1.2); }
