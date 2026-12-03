@@ -681,60 +681,96 @@ body.light-mode .visual-gallery-heading p{color:#536174;}
   }
 }
 
-/* CONSISTENT BRAND AND CONTACT TYPOGRAPHY */
-/* Keep the header and navigation geometry unchanged. */
-.site-header .brand-symbol {
-  width: 46px;
-  height: 46px;
-  font-size: 34px;
-  flex: 0 0 46px;
-}
-.site-header .brand-name {
-  font-size: 18px;
-  line-height: 1.05;
-}
-.site-header .brand-name small {
-  font-size: 9px;
-  line-height: 1.2;
-}
 
-/* Force every phone number to render at exactly the same size and weight. */
-.site-footer .footer-contact a[href^="tel:"] {
+/* OWNER-SUPPLIED LOGO: use the provided artwork without recreating or altering it. */
+.site-header .brand {
+  display: flex;
+  align-items: center;
+  width: 275px;
+  max-width: 32vw;
+  flex: 0 0 auto;
+}
+.brand-logo {
   display: block;
-  font-family: var(--body);
-  font-size: 16px !important;
-  font-weight: 500 !important;
-  line-height: 1.6 !important;
-  letter-spacing: 0.01em;
-  font-variant-numeric: lining-nums tabular-nums;
-  white-space: nowrap;
+  width: 100%;
+  height: auto;
+  max-height: 64px;
+  object-fit: contain;
+  object-position: left center;
 }
-@media (max-width: 480px) {
-  .site-footer .footer-contact a[href^="tel:"] {
-    font-size: 16px !important;
-  }
+.site-footer .brand {
+  display: inline-flex;
+  align-items: center;
+  width: min(300px, 100%);
+}
+.site-footer .brand-logo {
+  max-height: 70px;
+}
+.careers-contact {
+  padding-top: 55px;
+  padding-bottom: 55px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  margin-top: 45px;
+  margin-bottom: 45px;
+}
+.careers-contact h2 {
+  color: #f0c66f;
+  font-size: 13px;
+  letter-spacing: .16em;
+  margin: 0 0 14px;
+}
+.careers-contact p {
+  color: #dce4ee;
+  margin: 0 0 12px;
+}
+.careers-contact a {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media(max-width:760px) {
+  .site-header .brand { width: 205px; max-width: 55vw; }
+  .brand-logo { max-height: 52px; }
 }
 
 
-/* EPICTUS BRAND SIZE - SECOND INCREASE
-   Enlarge the mark and wordmark without changing header height or navigation styles. */
-.site-header .brand { gap: 16px; }
-.site-header .brand-symbol {
-  width: 62px; height: 62px; flex: 0 0 62px;
-  font-size: 45px; font-weight: 800;
+/* Clean standalone owner logo: transparent background, no frame, underline or box. */
+.site-header .brand,
+.site-footer .brand {
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0;
+  text-decoration: none !important;
+  line-height: 0;
 }
-.site-header .brand-name {
-  font-size: 24px; line-height: 1.02; letter-spacing: .075em;
+.site-header .brand::before,
+.site-header .brand::after,
+.site-footer .brand::before,
+.site-footer .brand::after {
+  content: none !important;
+  display: none !important;
 }
-.site-header .brand-name small {
-  font-size: 11px; line-height: 1.2; letter-spacing: .2em; margin-top: 4px;
+.brand-logo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 58px;
+  object-fit: contain;
+  object-position: left center;
+  background: transparent !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  filter: none !important;
 }
-.site-footer .brand-symbol { width: 54px; height: 54px; font-size: 40px; flex: 0 0 54px; }
-.site-footer .brand-name { font-size: 21px; line-height: 1.05; }
-.site-footer .brand-name small { font-size: 10px; }
-@media (max-width: 760px) {
-  .site-header .brand { gap: 10px; }
-  .site-header .brand-symbol { width: 50px; height: 50px; flex-basis: 50px; font-size: 37px; }
-  .site-header .brand-name { font-size: 18px; }
-  .site-header .brand-name small { font-size: 8px; }
+.site-footer .brand-logo { max-height: 68px; }
+@media(max-width:760px) {
+  .site-header .brand { width: 205px; max-width: 55vw; }
+  .brand-logo { max-height: 48px; }
 }
